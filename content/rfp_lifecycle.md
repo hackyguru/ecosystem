@@ -167,24 +167,41 @@ Once an RFP moves into delivery, its proposal sub-issues must be removed and rep
 
 ## RFP milestone reviews and payment
 
-This section covers how an accepted RFP's milestones are set up, reviewed by Eco Dev Eng, and paid. On the board, each milestone issue moves through columns 12 → 13 → 14 (see [[#The Status pipeline]]).
+This section covers how an accepted RFP's milestones are set up, submitted, reviewed by Eco Dev Eng, and paid. On the board, each milestone issue moves through columns 12 → 13 → 14 → 15 (see [[#The Status pipeline]]).
 
 ### Milestone issue creation
 
 Once an RFP's proposal is accepted, a `[MILESTONE]` issue is created in `logos-co/rfp` for each milestone, from the `milestone.yml` template. Each one:
 
 - is linked as a sub-issue of the RFP's parent tracking issue (see [[#Sub-issue linkage]]);
-- carries two labels: `milestone`, and the RFP's own `RFP-0NN` label (for example `RFP-008`).
+- carries the `milestone` label;
+- is assigned to the RFP's Eco Dev Eng owner, who reviews it (see [[#Who posts]]);
+- starts in column 12 (**Pending RFP milestone**).
 
-### Milestone review
+### Milestone submission (12 → 13)
 
-Milestones are reviewed **asynchronously** by the Eco Dev Engineering team; there is no scheduled review meeting. When an Eco Dev engineer approves a milestone, that engineer adds the `milestone-approved` label to its `[MILESTONE]` issue. That label is the record of approval, and it goes with the move to column 14 (**RFP Milestone & λ-Prize accepted**).
+The contracted team submits a milestone by commenting on its `[MILESTONE]` issue, linking the deliverables: the release tag or commit, CI runs, deployments and any demo. The RFP's Eco Dev Eng owner then moves the issue to column 13 (**RFP milestone in review**).
 
-### Milestone payment
+### Milestone review (13 → 14)
 
-1. Once a milestone carries `milestone-approved`, the contracted team is expected to send an invoice for it.
+Milestones are reviewed **asynchronously** by the RFP's Eco Dev Eng owner; there is no scheduled review meeting. Requested changes go in comments on the `[MILESTONE]` issue. When the owner approves the milestone, they:
+
+1. add the `milestone-approved` label;
+2. close the issue;
+3. move it to column 14 (**RFP Milestone & λ-Prize accepted**).
+
+An approved milestone is therefore labelled `milestone-approved`, closed, and in column 14 or later. The label is the record of approval. If the label and the board ever disagree, the label wins and the board is corrected.
+
+### Milestone payment (14 → 15)
+
+1. Once a milestone carries `milestone-approved`, the contracted team sends an invoice for it.
 2. The team emails the invoice to liene@logos.co, with guru@logos.co on CC.
 3. The finance team then makes the payment.
+4. Once the payment is made, the milestone is complete: Guru moves its `[MILESTONE]` issue to column 15 (**Complete**).
+
+### Comms
+
+On submission and on acceptance, post the milestone updates described in [[#At each milestone (columns 13 and 14)]].
 
 ---
 
